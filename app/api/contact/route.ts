@@ -8,30 +8,75 @@ export async function POST(req: Request) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
   );
-  const { name, email, phone, organization, relationship, message } = await req.json();
 
-  // Store bin request in Supabase
-  const { error: dbError } = await supabase
-    .from("bin_requests")
-    .insert({ name, email, phone: phone || null, organization: organization || null, relationship: relationship || null, message: message || null });
+  const {
+    firstName = "",
+    lastName = "",
+    phone = "",
+    email = "",
+    facilityName = "",
+    streetAddress = "",
+    city = "",
+    state = "",
+    zipCode = "",
+    additionalBins = "",
+    agreedTerms = false,
+    agreedUpdates = false,
+  } = await req.json();
+
+  const fullName = `${firstName} ${lastName}`.trim();
+  const fullAddress = [streetAddress, city, state, zipCode]
+    .filter(Boolean)
+    .join(", ");
+
+  // Compose a structured summary that fits the existing `message` column
+  const messageSummary = [
+    `Facility: ${facilityName}`,
+    `Address: ${fullAddress}`,
+    `Membership: Sustainable Facility Accreditation Membership - $150/year`,
+    `Additional Bins: ${additionalBins}`,
+    `Agreed to Terms: ${agreedTerms ? "Yes" : "No"}`,
+    `Wants Updates: ${agreedUpdates ? "Yes" : "No"}`,
+  ].join("\n");
+
+  // Store bin request in Supabase (existing schema)
+  const { error: dbError } = await supabase.from("bin_requests").insert({
+    name: fullName,
+    email,
+    phone: phone || null,
+    organization: facilityName || null,
+    relationship: null,
+    message: messageSummary,
+  });
 
   if (dbError) {
     console.error("Supabase insert error:", dbError);
   }
 
-  // 1. Notify Dillon with the submission details
+  // 1. Notify Dillon with the full submission
   const { error: notifyError } = await resend.emails.send({
     from: "BounceBack Form <recycle@bouncebackpickle.com>",
     to: "Bouncebackpickle@gmail.com",
-    subject: `New Bin Request from ${name}`,
-    text: `New bin request submitted:
+    subject: `New Bin Request from ${fullName || email}`,
+    text: `New facility sign-up:
 
-Name: ${name}
+— Contact —
+Name: ${fullName}
 Email: ${email}
 Phone: ${phone || "Not provided"}
-Organization: ${organization || "Not provided"}
-Relationship to Facility: ${relationship || "Not provided"}
-Message: ${message || "None"}`,
+
+— Facility —
+Name: ${facilityName}
+Street: ${streetAddress}
+City: ${city}
+State: ${state}
+Zip: ${zipCode}
+
+— Program —
+Membership: Sustainable Facility Accreditation Membership - $150/year
+Additional Bins: ${additionalBins}
+Agreed to Terms & Conditions: ${agreedTerms ? "Yes" : "No"}
+Wants Program Updates: ${agreedUpdates ? "Yes" : "No"}`,
   });
 
   if (notifyError) {
@@ -39,26 +84,24 @@ Message: ${message || "None"}`,
     return NextResponse.json({ error: "Failed to send submission." }, { status: 500 });
   }
 
-  // 2. Send confirmation email to the person who submitted
+  // 2. Send confirmation email to the submitter
   const { error: confirmError } = await resend.emails.send({
     from: "Dillon @ BounceBack <recycle@bouncebackpickle.com>",
     to: email,
     subject: "Welcome to BounceBack ♻️",
-    text: `Hi ${name}!
+    text: `Hi ${firstName || "there"}!
 
-Thank you so much for reaching out and for your interest in bringing BounceBack to your facility.
+Thank you so much for signing up ${facilityName ? `${facilityName} ` : ""}for the BounceBack Pickle Recycling Program.
 
-We're excited to get you involved with our Sustainable Facility Accreditation, and you'll find all program details in the form below:
+We've received your submission and will be in touch shortly with next steps — including how to finalize your Sustainable Facility Accreditation Membership and schedule the shipment of your branded recycling receptacle${additionalBins && !additionalBins.toLowerCase().startsWith("no") ? ` (plus your ${additionalBins.toLowerCase()})` : ""}.
 
-http://tinyurl.com/BounceBackRecycle
-
-To begin recycling with BounceBack and join as an accredited facility, simply complete the form, and we will take care of getting your recycling bin shipped, along with everything that comes included in your membership. If you have any questions or want to get in touch, feel free to contact us at recycle@bouncebackpickle.com - we are happy to help.
+If any questions come up in the meantime, feel free to reply directly to this email — we're happy to help.
 
 We look forward to partnering with you, bringing BounceBack to your location, and empowering your players to help give every cracked ball a second life.
 
 Best,
-Dillon
-Founder, BounceBack Pickle ♻️🚀`,
+Dillon Rosenthal
+Founder, BounceBack Pickle`,
   });
 
   if (confirmError) {

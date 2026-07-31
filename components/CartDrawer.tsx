@@ -1,9 +1,10 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { useCart } from "./CartContext";
+import { SHOP_DOMAIN } from "@/lib/shopify-products";
 
 export default function CartDrawer() {
   const {
@@ -17,6 +18,33 @@ export default function CartDrawer() {
   } = useCart();
 
   const drawerRef = useRef<HTMLDivElement>(null);
+  const [redirecting, setRedirecting] = useState(false);
+
+  function handleCheckout() {
+    if (items.length === 0) return;
+    // Shopify's current checkout ignores ?selling_plan= on the old
+    // /cart/{variantId}:{qty} permalink format (the line silently becomes a
+    // one-time purchase). The /cart/add endpoint DOES honor selling_plan per
+    // call, so we chain adds via return_to:
+    //   /cart/clear → /cart/add (item 1) → /cart/add (item 2) → /checkout
+    // Each hop redirects to the next. This also supports mixed carts with
+    // per-line subscription plans, which the single query param never could.
+    let next = "/checkout";
+    for (const item of [...items].reverse()) {
+      const params = new URLSearchParams({
+        id: item.id,
+        quantity: String(item.quantity),
+      });
+      if (item.sellingPlanId) {
+        params.set("selling_plan", item.sellingPlanId);
+      }
+      params.set("return_to", next);
+      next = `/cart/add?${params.toString()}`;
+    }
+    const url = `https://${SHOP_DOMAIN}/cart/clear?return_to=${encodeURIComponent(next)}`;
+    setRedirecting(true);
+    window.location.href = url;
+  }
 
   // Lock body scroll when open
   useEffect(() => {
@@ -213,9 +241,17 @@ export default function CartDrawer() {
                     $ {subtotal.toLocaleString()}
                   </span>
                 </div>
-                <button className="w-full bg-bb-deep py-4 text-sm font-semibold tracking-[0.1em] text-white transition-colors hover:bg-bb-deep/90">
-                  Continue
+                <button
+                  type="button"
+                  onClick={handleCheckout}
+                  disabled={redirecting}
+                  className="w-full bg-bb-deep py-4 text-sm font-semibold tracking-[0.1em] text-white transition-colors hover:bg-bb-deep/90 disabled:opacity-60"
+                >
+                  {redirecting ? "REDIRECTING…" : "CHECKOUT"}
                 </button>
+                <p className="mt-3 text-center text-[11px] text-black/40">
+                  Secure checkout via Shopify
+                </p>
               </div>
             )}
           </motion.div>
