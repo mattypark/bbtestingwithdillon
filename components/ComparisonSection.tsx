@@ -6,10 +6,9 @@ import BrandLogo from "./BrandLogo";
 /*
   "US VS. THEM" comparison table.
 
-  Checks only — no X marks. BounceBack earns a solid ink-and-volt check on
-  every row; generic balls get a lighter green check on the two specs they
-  honestly pass and an empty cell everywhere else. Absence does the work an
-  X used to, without the table shouting.
+  BounceBack earns a solid ink-and-volt check on every row. Generic balls get
+  a lighter green check on the two specs they honestly pass, and a muted X
+  everywhere else — so no cell in the column reads as unanswered.
 */
 
 const ROWS: { label: string; generic: boolean }[] = [
@@ -36,6 +35,21 @@ function CheckIcon({ soft = false }: { soft?: boolean }) {
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
+        />
+      </svg>
+    </span>
+  );
+}
+
+function XIcon() {
+  return (
+    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.05]">
+      <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden>
+        <path
+          d="M1.5 1.5L9.5 9.5M9.5 1.5L1.5 9.5"
+          stroke="#9ca3af"
+          strokeWidth="2.2"
+          strokeLinecap="round"
         />
       </svg>
     </span>
@@ -114,7 +128,7 @@ export default function ComparisonSection() {
                 <CheckIcon />
               </div>
               <div className="flex w-24 justify-center md:w-32">
-                {row.generic && <CheckIcon soft />}
+                {row.generic ? <CheckIcon soft /> : <XIcon />}
               </div>
             </motion.div>
           ))}

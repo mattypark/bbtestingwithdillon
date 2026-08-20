@@ -186,3 +186,13 @@
     radial-gradient(1200px 600px at 78% 45%, rgba(206, 241, 123, 0.16) 0%, transparent 60%),
     linear-gradient(180deg, #052e21 0%, #084734 100%);
 }
+
+/* Hide the scrollbar on drag-scroll rails (state explorer) */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
