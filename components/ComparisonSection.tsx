@@ -8,23 +8,27 @@ import BrandLogo from "./BrandLogo";
   X marks for generic balls. Reference: Dirty Bastard comparison section.
 */
 
-const ROWS = [
-  "100% Recycled Materials",
-  "USAPA Pro-Approved Spec",
-  "40 Precision Drilled Holes",
-  "Closed-Loop Recycling Program",
-  "Subscribe & Save Every Order",
-  "Nationwide Bin Network",
-  "Same Bounce as Pro Balls",
+const ROWS: { label: string; generic: boolean }[] = [
+  { label: "100% Recycled Materials",     generic: false },
+  { label: "USAPA Pro-Approved Spec",     generic: true  },
+  { label: "40 Precision Drilled Holes",  generic: true  },
+  { label: "Closed-Loop Recycling Program", generic: false },
+  { label: "Subscribe & Save Every Order", generic: false },
+  { label: "Nationwide Bin Network",      generic: false },
+  { label: "Same Bounce as Pro Balls",    generic: false },
 ];
 
-function CheckIcon() {
+function CheckIcon({ muted = false }: { muted?: boolean }) {
   return (
-    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-bb-ink">
+    <span
+      className={`flex h-8 w-8 items-center justify-center rounded-full ${
+        muted ? "bg-black/[0.08]" : "bg-bb-ink"
+      }`}
+    >
       <svg width="14" height="11" viewBox="0 0 14 11" fill="none" aria-hidden>
         <path
           d="M1 5.5L5 9.5L13 1.5"
-          stroke="#c6f000"
+          stroke={muted ? "#9ca3af" : "#c6f000"}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -107,7 +111,7 @@ export default function ComparisonSection() {
 
           {ROWS.map((row, i) => (
             <motion.div
-              key={row}
+              key={row.label}
               className="flex items-center border-t border-black/10 py-4"
               initial={{ opacity: 0, x: -16 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -115,13 +119,13 @@ export default function ComparisonSection() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
             >
               <p className="flex-1 pr-4 text-sm font-semibold text-bb-ink md:text-base">
-                {row}
+                {row.label}
               </p>
               <div className="flex w-24 justify-center md:w-32">
                 <CheckIcon />
               </div>
               <div className="flex w-24 justify-center md:w-32">
-                <XIcon />
+                {row.generic ? <CheckIcon muted /> : <XIcon />}
               </div>
             </motion.div>
           ))}

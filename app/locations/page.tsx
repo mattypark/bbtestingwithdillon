@@ -9,6 +9,7 @@ import {
   Marker,
 } from "react-simple-maps";
 import NavBar from "@/components/NavBar";
+import SiteFooter from "@/components/SiteFooter";
 
 /* ───────────────────────────────────────────── */
 /*  Reveal wrapper                               */
@@ -270,18 +271,18 @@ export default function LocationsPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-bb-cream text-bb-deep overflow-x-hidden">
+    <div className="min-h-screen overflow-x-hidden bg-bb-paper text-bb-ink">
       <NavBar variant="dark" />
 
       {/* ═══ INTERACTIVE MAP WITH SIDE STATS ═══ */}
-      <section className="w-full bg-bb-cream pt-28 pb-16 md:pt-32 md:pb-24">
+      <section className="w-full bg-bb-paper pt-28 pb-16 md:pt-32 md:pb-24">
         <div className="mx-auto max-w-6xl px-4 lg:px-8">
           <Reveal>
             <div className="flex items-center gap-6 lg:gap-10">
               {/* Left stat — Active Bins */}
               <div className="hidden md:flex flex-col items-center justify-center min-w-[100px]">
-                <p className="text-4xl font-black text-bb-deep lg:text-5xl">{totalBins}</p>
-                <p className="mt-1 text-xs tracking-[0.15em] text-bb-deep/40 uppercase">Active Bins</p>
+                <p className="sport-display text-5xl text-bb-ink lg:text-6xl">{totalBins}</p>
+                <p className="sport-kicker mt-2 text-bb-mid">Active Bins</p>
               </div>
 
               {/* Map */}
@@ -579,13 +580,14 @@ export default function LocationsPage() {
       </section>
 
       {/* ═══ LOCATION LIST ═══ */}
-      <section className="w-full bg-bb-mint/30 py-20 md:py-28">
+      <section className="w-full bg-bb-court py-20 md:py-28">
         <div className="mx-auto max-w-6xl px-6 lg:px-16">
           <Reveal>
-            <h3 className="text-3xl font-bold text-bb-deep md:text-4xl">
+            <p className="sport-kicker text-bb-mid">The Bin Network</p>
+            <h3 className="sport-display mt-4 text-4xl text-bb-ink md:text-6xl">
               All Locations
             </h3>
-            <p className="mt-3 text-base text-bb-deep/50">
+            <p className="mt-4 text-base text-bb-ink/55">
               Locations partnered with non-profit organizations are marked with a star.
             </p>
           </Reveal>
@@ -596,23 +598,23 @@ export default function LocationsPage() {
               const someNP = state.locations.some((l) => l.nonprofit);
               return (
                 <Reveal key={state.abbr} delay={0.05 * i}>
-                  <div className="h-full rounded-xl border border-bb-deep/8 bg-white p-6 shadow-sm">
+                  <div className="h-full rounded-xl border border-black/10 bg-bb-paper p-6 transition-shadow hover:shadow-md">
                     <div className="flex items-center justify-between mb-4">
-                      <h4 className="text-lg font-bold text-bb-deep">{state.name}</h4>
+                      <h4 className="text-lg font-black tracking-wide text-bb-ink uppercase">{state.name}</h4>
                       <div className="flex items-center gap-2">
                         {someNP && (
-                          <span className="rounded-full bg-bb-lime/20 px-2.5 py-0.5 text-[10px] font-semibold text-bb-deep tracking-wide">
+                          <span className="rounded-full bg-bb-volt px-2.5 py-0.5 text-[10px] font-black tracking-[0.1em] text-bb-ink uppercase">
                             {allNP ? "Non-Profit" : "Mixed"}
                           </span>
                         )}
-                        <span className="text-xs font-semibold text-bb-deep/40">
+                        <span className="text-xs font-black tracking-[0.08em] text-bb-mid uppercase">
                           {state.locations.length} bin{state.locations.length > 1 ? "s" : ""}
                         </span>
                       </div>
                     </div>
                     <ul className="space-y-2">
                       {state.locations.map((loc, j) => (
-                        <li key={j} className="flex items-start gap-2 text-sm text-bb-deep/70">
+                        <li key={j} className="flex items-start gap-2 text-sm text-bb-ink/70">
                           {loc.nonprofit ? (
                             <svg width="12" height="12" viewBox="-6 -6 12 12" className="mt-0.5 shrink-0">
                               <polygon
@@ -621,10 +623,10 @@ export default function LocationsPage() {
                               />
                             </svg>
                           ) : (
-                            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-bb-deep" />
+                            <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-bb-mid" />
                           )}
                           <span>
-                            {loc.name} <span className="text-bb-deep/40">— {loc.city}</span>
+                            {loc.name} <span className="text-bb-ink/40">— {loc.city}</span>
                           </span>
                         </li>
                       ))}
@@ -639,10 +641,10 @@ export default function LocationsPage() {
 
       {/* ═══ CTA ═══ */}
       <section className="relative w-full overflow-hidden">
-        <div className="hero-gradient absolute inset-0 opacity-90" />
+        <div className="hero-gradient-sport absolute inset-0" />
         <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center px-8 py-24 text-center md:py-32">
           <Reveal>
-            <h3 className="text-3xl font-bold text-white md:text-5xl lg:text-6xl">
+            <h3 className="sport-display text-4xl text-white md:text-6xl">
               Want a bin at your facility?
             </h3>
           </Reveal>
@@ -657,7 +659,7 @@ export default function LocationsPage() {
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
                 href="/request-bin"
-                className="bg-bb-lime px-10 py-4 text-sm font-semibold tracking-[0.15em] text-bb-deep transition-all duration-300 hover:bg-white hover:shadow-lg"
+                className="bg-bb-volt px-10 py-4 text-sm font-black tracking-[0.18em] text-bb-ink uppercase transition-colors duration-300 hover:bg-white"
               >
                 REQUEST A BIN
               </a>
@@ -672,17 +674,8 @@ export default function LocationsPage() {
         </div>
       </section>
 
-      {/* ═══ FOOTER ═══ */}
-      <footer className="border-t border-bb-deep/10 bg-bb-cream px-10 py-8 md:px-12 lg:px-16">
-        <div className="flex items-end justify-between">
-          <p className="text-sm text-bb-deep/30">
-            recycled pickleballs. built for players. designed for the planet.
-          </p>
-          <p className="text-sm text-bb-deep/30">
-            &copy; {new Date().getFullYear()} BounceBack
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
+
     </div>
   );
 }

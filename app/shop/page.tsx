@@ -3,7 +3,7 @@ import Image from "next/image";
 import NavBar from "@/components/NavBar";
 import WaitlistSection from "@/components/WaitlistSection";
 import SiteFooter from "@/components/SiteFooter";
-import CartDrawer from "@/components/CartDrawer";
+import MerchSection from "@/components/MerchSection";
 import { PACKS } from "@/lib/shopify-products";
 
 export const metadata: Metadata = {
@@ -37,7 +37,6 @@ export default function ShopPage() {
   return (
     <main className="bg-bb-paper">
       <NavBar variant="dark" />
-      <CartDrawer />
 
       {/* Header */}
       <section className="mx-auto max-w-6xl px-6 pt-14 pb-4 text-center md:pt-20">
@@ -127,6 +126,8 @@ export default function ShopPage() {
           </a>
         ))}
       </section>
+
+      <MerchSection id="shop-merch" />
 
       <WaitlistSection />
       <SiteFooter />

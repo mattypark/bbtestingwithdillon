@@ -1,5 +1,4 @@
 import HeroSection from "@/components/HeroSection";
-import TextRevealSection from "@/components/TextRevealSection";
 import WasteStatSection from "@/components/WasteStatSection";
 import RecycledRevealSection from "@/components/RecycledRevealSection";
 import TheProcessSection from "@/components/TheProcessSection";
@@ -17,11 +16,6 @@ export default function Home() {
       <HeroSection />
       {/* Storytelling slides */}
       <WasteStatSection />
-      <TextRevealSection
-        id="slide-solution"
-        text="So what did we do?"
-        className="flex w-full items-center justify-center bg-white py-24 pb-32 md:py-32 md:pb-40"
-      />
       <RecycledRevealSection />
       <TheProcessSection />
       <WhyChooseSection />

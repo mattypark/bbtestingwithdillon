@@ -167,10 +167,10 @@ export default function WasteStatSection() {
         {/* Stat tiles — sports box score energy */}
         <div className="mt-12 grid w-full gap-3 sm:grid-cols-2 lg:grid-cols-4 md:mt-16">
           {[
-            { stat: "770K+", label: "Balls cracked every month", sub: "Most tossed after one bad bounce" },
+            { stat: "2.2M+", label: "Balls cracked every year", sub: "Most tossed after one bad bounce" },
             { stat: "10-15", label: "Games per outdoor ball", sub: "Then it splits and gets benched" },
             { stat: "#1", label: "Fastest-growing sport in the US", sub: "More players, more broken balls" },
-            { stat: "0", label: "Recycling programs before us", sub: "Every cracked ball was landfill" },
+            { stat: "0", label: "Programs before us", sub: "Every cracked ball was landfill" },
           ].map((t) => (
             <div
               key={t.stat}

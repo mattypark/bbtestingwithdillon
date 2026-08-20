@@ -2,7 +2,6 @@
 
 import { useState, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import CartIcon from "./CartIcon";
 import BrandLogo from "./BrandLogo";
 
 const menuLinks = [
@@ -85,7 +84,6 @@ export default function NavBar({
 
         {/* Cart + Hamburger */}
         <div className="flex items-center gap-5">
-          <CartIcon color={isMenuOpen ? "#c6f000" : "#084734"} />
 
           {/* Hamburger / X button */}
           <button

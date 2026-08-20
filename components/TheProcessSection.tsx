@@ -17,19 +17,19 @@ const STEPS = [
     number: "1",
     title: "Collect",
     body: "Cracked pickleballs are collected in BounceBack recycling bins by sustainable facility members across the country and shipped back to us for reprocessing before they ever reach a landfill.",
-    video: "/process1.mp4",
+    video: "/videos/bb1-clip-1.mp4",
   },
   {
     number: "2",
     title: "Grind",
     body: "Collected balls go through our multi-step process to be broken down into clean, raw, ready-to-go material for manufacturing.",
-    video: "/process2.mp4",
+    video: "/videos/bb1-clip-2.mp4",
   },
   {
     number: "3",
     title: "Remold",
     body: "Our material is then remolded into brand-new pickleballs, retaining the same feel & same bounce as professional-grade balls.",
-    video: "/process3.mp4",
+    video: "/videos/bb1-clip-3.mp4",
   },
 ];
 

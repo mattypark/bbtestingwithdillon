@@ -4,7 +4,6 @@ import NavBar from "@/components/NavBar";
 import ProductDetail from "@/components/ProductDetail";
 import WaitlistSection from "@/components/WaitlistSection";
 import SiteFooter from "@/components/SiteFooter";
-import CartDrawer from "@/components/CartDrawer";
 import { PACKS, type Pack } from "@/lib/shopify-products";
 
 export function generateStaticParams() {
@@ -37,7 +36,6 @@ export default async function ProductPage({
   return (
     <main className="bg-bb-paper">
       <NavBar variant="dark" />
-      <CartDrawer />
       <ProductDetail pack={pack as Pack} />
       <WaitlistSection />
       <SiteFooter />

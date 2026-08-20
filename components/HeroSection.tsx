@@ -2,7 +2,6 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import CartIcon from "./CartIcon";
 import BrandLogo from "./BrandLogo";
 
 const menuLinks = [
@@ -77,7 +76,6 @@ export default function HeroSection() {
 
         {/* Cart + Hamburger */}
         <div className="flex items-center gap-5">
-          <CartIcon color={isMenuOpen ? "#CEF17B" : isPastHero ? "#084734" : "#FBFFF1"} />
 
           {/* Hamburger / X button */}
           <button
@@ -272,10 +270,10 @@ export default function HeroSection() {
         <div className="animate-fade-in-up-delayed-3 mt-5 flex flex-col gap-3">
           <div className="flex items-center gap-3">
             <a
-              href="/shop"
+              href="/shop/12"
               className="inline-block bg-bb-volt px-5 py-2.5 text-[10px] font-black tracking-[0.15em] text-bb-ink transition-all duration-300 hover:bg-white"
             >
-              SHOP BB-1
+              BUY BB-1
             </a>
             <a
               href="/request-bin"
@@ -325,10 +323,10 @@ export default function HeroSection() {
         <div className="animate-fade-in-up-delayed-3 mt-7 inline-flex flex-col gap-4">
           <div className="flex items-center gap-4">
             <a
-              href="/shop"
+              href="/shop/12"
               className="inline-block bg-bb-volt px-8 py-3.5 text-xs font-black tracking-[0.15em] text-bb-ink transition-all duration-300 hover:bg-white"
             >
-              SHOP BB-1
+              BUY BB-1
             </a>
             <a
               href="/request-bin"
