@@ -4,8 +4,12 @@ import { motion } from "framer-motion";
 import BrandLogo from "./BrandLogo";
 
 /*
-  "US VS. THEM" comparison table — check marks for BounceBack,
-  X marks for generic balls. Reference: Dirty Bastard comparison section.
+  "US VS. THEM" comparison table.
+
+  Checks only — no X marks. BounceBack earns a solid ink-and-volt check on
+  every row; generic balls get a lighter green check on the two specs they
+  honestly pass and an empty cell everywhere else. Absence does the work an
+  X used to, without the table shouting.
 */
 
 const ROWS: { label: string; generic: boolean }[] = [
@@ -18,35 +22,20 @@ const ROWS: { label: string; generic: boolean }[] = [
   { label: "Same Bounce as Pro Balls",    generic: false },
 ];
 
-function CheckIcon({ muted = false }: { muted?: boolean }) {
+function CheckIcon({ soft = false }: { soft?: boolean }) {
   return (
     <span
       className={`flex h-8 w-8 items-center justify-center rounded-full ${
-        muted ? "bg-black/[0.08]" : "bg-bb-ink"
+        soft ? "bg-bb-mid/15" : "bg-bb-ink"
       }`}
     >
       <svg width="14" height="11" viewBox="0 0 14 11" fill="none" aria-hidden>
         <path
           d="M1 5.5L5 9.5L13 1.5"
-          stroke={muted ? "#9ca3af" : "#c6f000"}
+          stroke={soft ? "#4a7c62" : "#c6f000"}
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-        />
-      </svg>
-    </span>
-  );
-}
-
-function XIcon() {
-  return (
-    <span className="flex h-8 w-8 items-center justify-center rounded-full bg-black/[0.06]">
-      <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden>
-        <path
-          d="M1.5 1.5L9.5 9.5M9.5 1.5L1.5 9.5"
-          stroke="#9ca3af"
-          strokeWidth="2"
-          strokeLinecap="round"
         />
       </svg>
     </span>
@@ -125,7 +114,7 @@ export default function ComparisonSection() {
                 <CheckIcon />
               </div>
               <div className="flex w-24 justify-center md:w-32">
-                {row.generic ? <CheckIcon muted /> : <XIcon />}
+                {row.generic && <CheckIcon soft />}
               </div>
             </motion.div>
           ))}

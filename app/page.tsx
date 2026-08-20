@@ -1,6 +1,5 @@
 import HeroSection from "@/components/HeroSection";
 import WasteStatSection from "@/components/WasteStatSection";
-import RecycledRevealSection from "@/components/RecycledRevealSection";
 import TheProcessSection from "@/components/TheProcessSection";
 import WhyChooseSection from "@/components/WhyChooseSection";
 import ComparisonSection from "@/components/ComparisonSection";
@@ -16,7 +15,6 @@ export default function Home() {
       <HeroSection />
       {/* Storytelling slides */}
       <WasteStatSection />
-      <RecycledRevealSection />
       <TheProcessSection />
       <WhyChooseSection />
       <ComparisonSection />
